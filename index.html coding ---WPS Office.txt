@@ -1,0 +1,377 @@
+﻿<!-- index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sannoh Travel & Concierge Services — Your Journey, Our Care</title>
+  <meta name="description" content="Sannoh Travel & Concierge Services — Personalized tourism, concierge and logistics in Liberia & West Africa. CEO: Hassan Sannoh. Contact: +231776910366" />
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --deep-blue:#003f63;       /* primary */
+      --emerald:#0a7a52;         /* secondary */
+      --gold:#d4a01a;            /* accent */
+      --bg:#ffffff;
+      --muted:#6b7280;
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:#0b1b2b;
+      background:var(--bg);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    /* Container */
+    .container{max-width:1100px;margin:0 auto;padding:24px;}
+
+    /* Header / Nav */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 0;
+    }
+    .brand{display:flex;align-items:center;gap:14px}
+    .brand img{height:56px;width:auto;border-radius:8px}
+    .brand .title{font-family:"Montserrat",sans-serif;font-weight:700;color:var(--deep-blue);line-height:1}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:var(--deep-blue);text-decoration:none;font-weight:600}
+    .cta{
+      background:var(--gold);
+      color:#08121b;
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:700;
+      text-decoration:none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+
+    /* Hero */
+    .hero{
+      background:linear-gradient(180deg, rgba(0,63,99,0.03), rgba(0,127,82,0.02));
+      border-radius:var(--radius);
+      padding:36px;
+      margin:18px 0 28px;
+      display:grid;
+      grid-template-columns:1fr 380px;
+      gap:24px;
+      align-items:center;
+    }
+    .hero .eyebrow{color:var(--emerald);font-weight:700;margin-bottom:8px}
+    .hero h1{font-family:"Montserrat";margin:6px 0 8px;font-size:28px;color:var(--deep-blue)}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .hero .actions{display:flex;gap:12px}
+    .btn-primary{
+      background:var(--deep-blue);
+      color:white;
+      padding:12px 14px;border-radius:10px;text-decoration:none;font-weight:700;
+    }
+    .btn-outline{border:2px solid var(--deep-blue);padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--deep-blue);font-weight:700;background:transparent}
+
+    .hero .card{
+      background:white;border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,0.06);
+    }
+    .small{font-size:14px;color:var(--muted)}
+
+    /* Services */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:28px}
+    .service{
+      background:white;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.04);
+    }
+    .service h3{margin:6px 0;color:var(--deep-blue);font-family:"Montserrat"}
+    .service p{color:var(--muted);font-size:14px}
+
+    /* Tours list */
+    .tours{margin:18px 0}
+    .tour{
+      display:flex;gap:16px;background:white;padding:14px;border-radius:10px;align-items:center;box-shadow:0 8px 20px rgba(0,0,0,0.04);margin-bottom:12px;
+    }
+    .tour img{height:90px;width:140px;object-fit:cover;border-radius:8px}
+    .tour .meta{flex:1}
+    .tour h4{margin:0 0 6px;font-family:"Montserrat";color:var(--deep-blue)}
+    .tour p{margin:0;color:var(--muted);font-size:14px}
+    .price{font-weight:700;color:var(--emerald)}
+
+    /* About */
+    .about{display:flex;gap:18px;align-items:center;padding:18px;background:linear-gradient(90deg,#fff,#fbfbfb);border-radius:12px}
+
+    /* Testimonials */
+    .testi{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
+    .quote{background:white;padding:14px;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,0.04);font-size:14px;color:var(--muted)}
+    .quote strong{color:var(--deep-blue);display:block;margin-bottom:8px}
+
+    /* Footer */
+    footer{margin-top:28px;padding:18px 0;border-top:1px solid #efefef;color:var(--muted);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+    .legal small{display:block;color:var(--muted)}
+
+    /* Floating WhatsApp button */
+    .whatsapp{
+      position:fixed;right:18px;bottom:18px;background:linear-gradient(180deg,var(--emerald),#006b43);
+      color:white;padding:12px;border-radius:999px;box-shadow:0 10px 30px rgba(2,90,58,0.18);display:flex;gap:10px;align-items:center;text-decoration:none;font-weight:700;
+    }
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr; padding:20px}
+      .brand img{height:48px}
+      nav{display:none}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <!-- Replace assets/logo.png with your real logo file -->
+        <img src="assets/logo.png" alt="Sannoh Travel & Concierge Services logo" onerror="this.style.display='none'">
+        <div>
+          <div class="title">Sannoh Travel & Concierge Services</div>
+          <div style="font-size:13px;color:var(--muted)">Your Journey, Our Care.</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#tours">Tours</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="cta">Book Now</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" aria-label="intro">
+      <div>
+        <div class="eyebrow">Explore Liberia & West Africa</div>
+        <h1>Personalized travel & concierge services — we handle every detail.</h1>
+        <p>From airport pickup to custom cultural experiences, Sannoh Travel ensures a smooth, safe and memorable trip. CEO: Hassan Sannoh.</p>
+
+        <div class="actions">
+          <a class="btn-primary" id="bookNowBtn" href="#contact">Plan My Trip</a>
+          <a class="btn-outline" href="#tours">See Tours</a>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted);font-size:14px">
+          <strong>Contact</strong><br>
+          WhatsApp: <a href="https://wa.me/231776910366" target="_blank" rel="noopener noreferrer">+231 77 691 0366</a>
+        </div>
+      </div>
+
+      <aside class="card" aria-hidden="false">
+        <h3 style="margin:0 0 8px;font-family:'Montserrat'">Quick Booking</h3>
+        <p class="small">Fill a few details — we'll follow up on WhatsApp to confirm and finalize your trip.</p>
+
+        <form id="quickBooking" onsubmit="return handleBookingSubmit(event)" style="margin-top:12px;display:grid;gap:8px">
+          <input required name="name" placeholder="Your full name" aria-label="name" style="padding:10px;border-radius:8px;border:1px solid #e6e6e6">
+          <input required name="email" type="email" placeholder="Email (optional)" aria-label="email" style="padding:10px;border-radius:8px;border:1px solid #e6e6e6">
+          <input required name="dates" placeholder="Travel dates (e.g., 2025-11-01 to 2025-11-05)" style="padding:10px;border-radius:8px;border:1px solid #e6e6e6">
+          <select name="package" style="padding:10px;border-radius:8px;border:1px solid #e6e6e6">
+            <option value="custom">Custom trip / Ask me</option>
+            <option value="3d-monrovia">3-day Monrovia Experience</option>
+            <option value="3d-robertsport">3-day Robertsport Beach</option>
+          </select>
+          <button type="submit" class="btn-primary" style="width:100%">Send to WhatsApp</button>
+        </form>
+      </aside>
+    </section>
+
+    <!-- Services -->
+    <section id="services" aria-labelledby="services-heading">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h2 id="services-heading" style="margin:0;font-family:'Montserrat';color:var(--deep-blue)">What we offer</h2>
+        <div class="small">Trusted, local partners. Eco-aware options available.</div>
+      </div>
+
+      <div class="grid">
+        <div class="service" role="article" aria-label="Guided tours">
+          <h3>Guided Tours</h3>
+          <p>City tours, cultural experiences and nature escapes led by experienced local guides.</p>
+        </div>
+        <div class="service">
+          <h3>Logistics & Transport</h3>
+          <p>Airport pickup, private drivers, vehicle rental and regional transport planning.</p>
+        </div>
+        <div class="service">
+          <h3>Concierge & VIP</h3>
+          <p>Personal assistants, event coordination, VIP transfers and tailored itineraries.</p>
+        </div>
+        <div class="service">
+          <h3>Visa & Insurance Support</h3>
+          <p>Assistance with visa paperwork and travel insurance options for peace of mind.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tours -->
+    <section id="tours" class="tours" aria-labelledby="tours-heading">
+      <h2 id="tours-heading" style="font-family:'Montserrat';color:var(--deep-blue)">Featured Tours</h2>
+
+      <div class="tour" role="article">
+        <img src="https://images.unsplash.com/photo-1502920917128-1aa500764b68?auto=format&fit=crop&w=800&q=60" alt="Monrovia city">
+        <div class="meta">
+          <h4>3-Day Monrovia Essentials</h4>
+          <p class="small">Explore Monrovia's highlights: local markets, historical sites, cultural centers. Includes hotel stay and transport.</p>
+        </div>
+        <div class="price">$250</div>
+      </div>
+
+      <div class="tour">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=60" alt="Beach">
+        <div class="meta">
+          <h4>3-Day Robertsport Beach Escape</h4>
+          <p class="small">Beachfront relaxation, surf, and coastal exploration. Hotel + transport included.</p>
+        </div>
+        <div class="price">$280</div>
+      </div>
+
+      <div class="tour">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=60" alt="Culture">
+        <div class="meta">
+          <h4>Cultural Day Trip — Bong County</h4>
+          <p class="small">Interact with local artisans, cultural leaders and taste authentic Liberian cuisine.</p>
+        </div>
+        <div class="price">$120</div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about" aria-labelledby="about-heading">
+      <div style="flex:1">
+        <h2 id="about-heading" style="font-family:'Montserrat';color:var(--deep-blue);margin-top:0">About Sannoh Travel</h2>
+        <p class="small">Sannoh Travel & Concierge Services was created to make visiting Liberia easy and memorable. We manage bookings, transport, guides and special-event logistics. CEO Hassan Sannoh leads our local partnerships and quality assurance.</p>
+        <p class="small"><strong>Our promise:</strong> Reliable service, cultural respect, and care for every traveler.</p>
+      </div>
+      <div style="width:240px">
+        <div style="background:linear-gradient(180deg,#f7f9fb,#fff);padding:12px;border-radius:10px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,0.04)">
+          <div style="font-weight:700;color:var(--deep-blue)">CEO</div>
+          <div style="font-size:15px;margin-top:6px">Hassan Sannoh</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:8px">Contact: <a href="https://wa.me/231776910366" target="_blank" rel="noopener noreferrer">+231 77 691 0366</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section aria-labelledby="testi-heading">
+      <h2 id="testi-heading" style="font-family:'Montserrat';color:var(--deep-blue);margin-top:18px">What clients say</h2>
+      <div class="testi">
+        <div class="quote"><strong>Olivia B.</strong> "Fantastic local guides and a seamless arrival — Sannoh Travel handled everything."</div>
+        <div class="quote"><strong>James K.</strong> "The Robertsport trip was perfect. Great hotel and transport included."</div>
+        <div class="quote"><strong>Amie T.</strong> "Fast responses on WhatsApp and personal attention through the whole trip."</div>
+      </div>
+    </section>
+
+    <!-- Contact / Booking -->
+    <section id="contact" style="margin-top:16px;">
+      <h2 style="font-family:'Montserrat';color:var(--deep-blue)">Contact & Book</h2>
+
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <div style="flex:1;min-width:260px">
+          <form id="contactForm" onsubmit="return handleContactSubmit(event)" style="display:grid;gap:10px;background:white;padding:18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.05)">
+            <input required name="name" placeholder="Full name" style="padding:10px;border-radius:8px;border:1px solid #eee">
+            <input name="email" type="email" placeholder="Email (optional)" style="padding:10px;border-radius:8px;border:1px solid #eee">
+            <textarea name="message" rows="4" placeholder="How can we help you?" style="padding:10px;border-radius:8px;border:1px solid #eee"></textarea>
+            <button class="btn-primary" type="submit">Send via WhatsApp</button>
+            <div class="small" style="color:var(--muted)">We will confirm your booking via WhatsApp: <a href="https://wa.me/231776910366" target="_blank">+231 77 691 0366</a></div>
+          </form>
+        </div>
+
+        <div style="width:320px;min-width:220px">
+          <div style="background:white;padding:16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.05)">
+            <h4 style="margin:0 0 8px;font-family:'Montserrat';color:var(--deep-blue)">Office</h4>
+            <p class="small" style="margin:0 0 8px">Monrovia, Liberia<br>Local partners across major towns.</p>
+            <p class="small"><strong>WhatsApp:</strong> <a href="https://wa.me/231776910366" target="_blank">+231 77 691 0366</a></p>
+            <p class="small"><strong>CEO:</strong> Hassan Sannoh</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="legal">
+        <div style="font-weight:700;color:var(--deep-blue)">Sannoh Travel & Concierge Services</div>
+        <small>© <span id="year"></span> Sannoh Travel. All rights reserved.</small>
+      </div>
+
+      <div style="text-align:right">
+        <small>Built for Liberia | CEO: <strong>Hassan Sannoh</strong></small>
+      </div>
+    </footer>
+  </div>
+
+  <!-- WhatsApp floating CTA -->
+  <a aria-label="Chat on WhatsApp" class="whatsapp" href="https://wa.me/231776910366?text=Hello%20Sannoh%20Travel%20—%20I%20would%20like%20to%20book%20a%20trip%20and%20need%20more%20info." target="_blank" rel="noopener noreferrer">
+    <!-- simple SVG phone icon -->
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <path d="M21 15.46C20.6 15.46 20.21 15.41 19.84 15.32C19.6 15.27 19.35 15.34 19.16 15.52L16.96 17.72C14.77 16.43 13.01 14.67 11.72 12.48L13.93 10.27C14.11 10.08 14.18 9.83 14.13 9.59C14.04 9.22 14 8.82 14 8.41C14 7.89 13.64 7.5 13.12 7.5H9.32C8.8 7.5 8.4 7.86 8.4 8.38C8.4 14.05 13.95 19.6 19.62 19.6C20.14 19.6 20.5 19.2 20.5 18.68V15.46H21Z" fill="white"/>
+    </svg>
+    <span style="font-size:14px">WhatsApp</span>
+  </a>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Helper: build whatsapp URL
+    function buildWhatsAppUrl(number, text){
+      const base = 'https://wa.me/' + number.replace(/\D/g,'');
+      return base + '?text=' + encodeURIComponent(text);
+    }
+
+    // Quick booking form handler (opens WhatsApp with prefilled message)
+    function handleBookingSubmit(e){
+      e.preventDefault();
+      const form = e.target;
+      const data = new FormData(form);
+      const name = data.get('name');
+      const email = data.get('email') || 'Not provided';
+      const dates = data.get('dates');
+      const pkg = data.get('package');
+
+      const message = `Hello Sannoh Travel — I would like to book a trip.\n\nName: ${name}\nEmail: ${email}\nDates: ${dates}\nPackage: ${pkg}\n\nPlease advise the next steps.`;
+      const wa = buildWhatsAppUrl('+231776910366', message);
+      window.open(wa, '_blank');
+      return false;
+    }
+
+    // Contact form handler
+    function handleContactSubmit(e){
+      e.preventDefault();
+      const form = e.target;
+      const fd = new FormData(form);
+      const name = fd.get('name');
+      const email = fd.get('email') || 'Not provided';
+      const msg = fd.get('message') || ' - ';
+      const message = `Hello Sannoh Travel — New contact request:\n\nName: ${name}\nEmail: ${email}\nMessage: ${msg}`;
+      const wa = buildWhatsAppUrl('+231776910366', message);
+      window.open(wa, '_blank');
+      return false;
+    }
+
+    // smooth scrolling for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (ev)=>{
+        ev.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+
+    // wire up quick hero book button to contact section
+    document.getElementById('bookNowBtn').addEventListener('click', function(ev){
+      ev.preventDefault();
+      const el = document.getElementById('contact');
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  </script>
+
+</body>
+</html>
